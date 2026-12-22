@@ -1,0 +1,22 @@
+# load.sh - EXAMPLE. Keep your own load.sh and change only its last line (step 4).
+#
+#   source ./load.sh                   debug without a memory limit
+#   source ./load.sh 500               limit 500 MB, type from debug_config.sh
+#   source ./load.sh 500 RLIMIT_AS     limit 500 MB of virtual address space
+#
+# This file is sourced: do not use 'exit' here, it would close your shell.
+
+# 1. Mount the partition. The check makes a second 'source' harmless.
+# grep -q ' /mnt/app ' /proc/mounts || mount /dev/mmcblk0p5 /mnt/app
+
+# 2. Library path
+# export LD_LIBRARY_PATH=/mnt/app/lib:$LD_LIBRARY_PATH
+
+# 3. Other environment variables
+# export MY_VARIABLE=value
+
+# 4. Was:  gdb -ex run ./target*
+#    $1 = memory size, $2 = limit type. Keep the quotes: they may be empty.
+/path/to/gdb-debug-framework/run_target.sh "$1" "$2" ./target*
+#    With application arguments:
+# /path/to/gdb-debug-framework/run_target.sh "$1" "$2" ./target* -- --option "value"
